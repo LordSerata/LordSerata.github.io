@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jason | CS 499 ePortfolio</title>
+<style>
+  :root { --bg:#0f0d17; --panel:#1a1726; --edge:#2e2944; --text:#ebe9f5; --dim:#a19dbb; --accent:#9b7bff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
+  header { padding:56px 24px 32px; text-align:center; border-bottom:1px solid var(--edge); }
+  header h1 { margin:0 0 6px; font-size:2.2rem; }
+  header p { margin:0; color:var(--dim); }
+  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--edge); text-align:center; padding:12px; z-index:1; }
+  nav a { color:var(--text); text-decoration:none; margin:0 12px; font-weight:600; }
+  nav a:hover { color:var(--accent); }
+  main { max-width:880px; margin:0 auto; padding:24px; }
+  section { margin:40px 0; }
+  h2 { border-left:4px solid var(--accent); padding-left:12px; }
+  .card { background:var(--panel); border:1px solid var(--edge); border-radius:10px; padding:20px 24px; margin:16px 0; }
+  .card h3 { margin-top:0; }
+  .links a { display:inline-block; margin:6px 10px 0 0; padding:8px 14px; border-radius:6px; background:var(--edge); color:var(--text); text-decoration:none; }
+  .links a:hover { background:var(--accent); color:#fff; }
+  .soon { color:var(--dim); font-style:italic; }
+  footer { text-align:center; color:var(--dim); padding:32px; border-top:1px solid var(--edge); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Jason</h1>
+  <p>Computer Science, Software Engineering concentration, SNHU, December 2026</p>
+</header>
+<nav>
+  <a href="#about">About</a>
+  <a href="#self-assessment">Self-Assessment</a>
+  <a href="#code-review">Code Review</a>
+  <a href="#artifact">Artifact</a>
+</nav>
+<main>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I spent about eight years as a line cook before moving into software, and that taught me to work fast under pressure, keep things organized, and fix equipment when it breaks mid-shift. In the program I've worked in Python, Java, C++, JavaScript, and SQL, with coursework in secure coding, testing and automation, embedded systems, and full stack development. This portfolio shows how I take working code and make it clean, tested, secure, and fast.</p>
+  </section>
+
+  <section id="self-assessment">
+    <h2>Professional Self-Assessment</h2>
+    <div class="card"><p class="soon">Coming in Module Seven.</p></div>
+  </section>
+
+  <section id="code-review">
+    <h2>Code Review</h2>
+    <div class="card">
+      <p>A walkthrough of the original Wizard Siege code: what it does, what needs work, and the planned enhancements in all three categories.</p>
+      <div class="links"><a href="#">Watch the code review (YouTube link coming)</a></div>
+    </div>
+  </section>
+
+  <section id="artifact">
+    <h2>Artifact: Wizard Siege</h2>
+    <p>A top-down survival game in Python and pygame-ce with five worlds, twelve enemy types, boss fights, a hybrid spell tree, and saved progression.</p>
+    <div class="links">
+      <a href="https://github.com/LordSerata/wizard-siege/tree/original">Original code</a>
+      <a href="https://github.com/LordSerata/wizard-siege">Enhanced code</a>
+    </div>
+
+    <div class="card">
+      <h3>Enhancement One: Software Design and Engineering</h3>
+      <p>Split a 1,494 line game class into scene classes, hardened the save system against corrupt and tampered files, and added 31 automated tests with a CI pipeline running Pylint and Bandit.</p>
+      <div class="links">
+        <a href="https://github.com/LordSerata/wizard-siege/tree/enhancement-1">Enhanced code</a>
+        <a href="#" class="soon">Narrative (coming)</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Enhancement Two: Algorithms and Data Structures</h3>
+      <p class="soon">Spatial hash grid for collisions, with before and after benchmarks. Coming in Module Four.</p>
+    </div>
+
+    <div class="card">
+      <h3>Enhancement Three: Databases</h3>
+      <p class="soon">Moving saves from JSON to SQLite with transactions and run history. Coming in Module Five.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <a href="https://github.com/LordSerata" style="color:var(--dim)">github.com/LordSerata</a>
+</footer>
+</body>
+</html>
