@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancement Three: Databases | Jason Tutterow ePortfolio</title>
+<meta name="description" content="Enhancement Three: Databases">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">Jason Tutterow <span>CS 499 ePortfolio</span></a>
+  <nav aria-label="Portfolio sections"><a href="index.html">Self-Assessment</a><a href="code-review.html">Code Review</a><a href="artifact.html">Wizard Siege</a><a href="enhancement-1.html">Enhancement 1</a><a href="enhancement-2.html">Enhancement 2</a><a href="enhancement-3.html" aria-current="page">Enhancement 3</a></nav>
+</div></header>
+<main id="content">
+<h1>Enhancement Three: Databases</h1>
+<p class="lead">Narrative for Wizard Siege, enhancement 3 of 3.</p>
+<div class="links"><a class="btn" href="https://github.com/LordSerata/wizard-siege/tree/original">Original code</a>
+<a class="btn primary" href="https://github.com/LordSerata/wizard-siege">Enhanced code</a>
+<a class="btn" href="docs/Enhancement3_Narrative.docx">Download narrative (Word)</a></div>
+<h2>The artifact</h2>
+<p>Wizard Siege is the top-down survival game I wrote in Python with pygame-ce and put on GitHub in October 2026. I cleaned up its structure in Enhancement One and sped it up in Enhancement Two. This last enhancement was about its data. The game saves soul shards, permanent upgrades, owned spells, spell modifiers, and world progress between runs, and before this it kept all of that in one JSON file.</p>
+<h2>Why I included it and how it improved</h2>
+<p>The save data is already relational. Upgrades belong to a player, modifiers belong to spells, and runs have their own upgrades and spells. I moved everything into SQLite with seven tables, including three new ones for run history. The schema enforces the rules itself with CHECK constraints, so the database refuses negative shards, levels past 100, or a current world past the highest one unlocked. Every save is one transaction, so spending shards and getting the upgrade either both happen or neither does. All queries are parameterized, and one test stores a SQL injection string as a spell name to prove it's saved as plain data. Versioned migrations let future changes upgrade old saves, and a save from a newer version is refused instead of damaged. An integrity check runs when the database opens, and a damaged file is backed up and replaced instead of crashing the game. An old save.json is imported once and renamed, so players keep their progress.</p>
+<p>I also used the new data for something players can see. Every run is recorded when you die or quit, along with your shop upgrades and spells. A new Stats screen uses aggregate queries to show lifetime totals, your most used upgrade, the spell with your best average level, and a top 10 leaderboard backed by an index. I kept the same load and save functions the rest of the game already used, so the screens and purchase code barely changed.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">What</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Storage</td><td>One JSON file, rewritten on every save</td><td>SQLite database with 7 tables</td></tr><tr><td>Bad values (negative shards, level 999)</td><td>Clamped in Python only</td><td>Clamped in Python and blocked by CHECK constraints</td></tr><tr><td>A save that fails halfway</td><td>Could leave a half-written file</td><td>Whole save rolls back in one transaction</td></tr><tr><td>Damaged save file</td><td>Backed up, fresh start</td><td>Integrity check on open, backed up, fresh start</td></tr><tr><td>Changing the save format later</td><td>Hand-patched keys</td><td>Versioned migrations</td></tr><tr><td>Run history</td><td>Best level and run count only</td><td>Every run, with upgrades and spells, plus a stats screen and top 10</td></tr><tr><td>Automated tests</td><td>63</td><td>74</td></tr></tbody></table></div>
+<h2>Course outcomes</h2>
+<p>This enhancement covers well-founded techniques and tools on the database side and the security mindset. Schema design, transactions, migrations, and aggregate queries are standard database practice, and the stats screen shows the data delivering value to players. For security, I looked at how the data could be broken on purpose or by accident: tampered files, injected text, crashes mid-save, corrupt or locked files, and saves from a different version. Each one has a defense and a test. I made two plan changes. I made the whole save one transaction instead of giving each purchase its own, which gives the same all or nothing guarantee without rewriting the screens. I also skipped the MongoDB stretch goal, because the data is relational and a single local file fits a desktop game better. Across the whole capstone, the outcome I only partly met is communication: I chose not to record the code review video, so the written code review on this site carries that analysis instead.</p>
+<h2>Incorporating feedback</h2>
+<p>My professor's review highlighted the relational modeling, transactions, migrations, constraints, and secure queries, and the practical value of the stats. The one issue was that I turned this milestone in late, which I own. For the final version I kept the design as reviewed, and focused my polish on presenting it clearly here alongside the other two enhancements.</p>
+<h2>Reflection</h2>
+<p>The biggest thing I learned is that the database should enforce the rules, not just the code in front of it. In Enhancement One I wrote Python to clamp bad values. Now the database refuses them too, so even a bug in my own code can't write a negative shard count. The hardest part was making the move invisible to players: importing old saves, keeping the functions the game already called, and making sure a failed save never left half the data behind. My smoke test also caught a mistake of mine right away, when I passed arguments to a drawing helper in the wrong order on the new Stats screen. After three enhancements, that habit of testing through the real game is the most useful thing I'm taking with me.</p>
+<div class="pager"><a class="btn" href="enhancement-2.html">&larr; Enhancement 2</a></div>
+</main>
+<footer>Jason Tutterow &middot; B.S. Computer Science, Software Engineering, SNHU &middot;
+<a href="https://github.com/LordSerata">github.com/LordSerata</a></footer>
+</body>
+</html>

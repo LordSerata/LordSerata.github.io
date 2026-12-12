@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artifact: Wizard Siege | Jason Tutterow ePortfolio</title>
+<meta name="description" content="Wizard Siege, original and enhanced code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">Jason Tutterow <span>CS 499 ePortfolio</span></a>
+  <nav aria-label="Portfolio sections"><a href="index.html">Self-Assessment</a><a href="code-review.html">Code Review</a><a href="artifact.html" aria-current="page">Wizard Siege</a><a href="enhancement-1.html">Enhancement 1</a><a href="enhancement-2.html">Enhancement 2</a><a href="enhancement-3.html">Enhancement 3</a></nav>
+</div></header>
+<main id="content">
+<h1>Artifact: Wizard Siege</h1>
+<p class="lead">A top-down survival game in Python and pygame-ce. One artifact, enhanced in all three categories.</p>
+<figure><img src="assets/gameplay.png" alt="Wizard Siege gameplay: the wizard in the center firing bolts at waves of enemies" width="1204" height="935">
+<figcaption>Gameplay. The wizard auto-attacks waves of monsters while you choose upgrades.</figcaption></figure>
+<h2>Before and after</h2>
+<p>The original code is kept unchanged at a tagged release, and the final code is on the main branch. Each enhancement also has its own branch so you can see the code at that stage.</p>
+<div class="links">
+  <a class="btn" href="https://github.com/LordSerata/wizard-siege/tree/original">Original code</a>
+  <a class="btn" href="https://github.com/LordSerata/wizard-siege/tree/enhancement-1">After Enhancement 1</a>
+  <a class="btn" href="https://github.com/LordSerata/wizard-siege/tree/enhancement-2">After Enhancement 2</a>
+  <a class="btn primary" href="https://github.com/LordSerata/wizard-siege">Final code</a>
+</div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Final</th></tr></thead><tbody><tr><td>Lines in main.py</td><td>1,494</td><td>About 450</td></tr><tr><td>Automated tests</td><td>0</td><td>74</td></tr><tr><td>Pylint warnings and errors</td><td>83</td><td>0</td></tr><tr><td>Bolt collision, 2,000 enemies</td><td>9.39 ms</td><td>0.88 ms</td></tr><tr><td>Full frame, 2,000 enemies, all spells</td><td>87.6 ms</td><td>42.5 ms</td></tr><tr><td>Save storage</td><td>One JSON file</td><td>SQLite, 7 tables</td></tr></tbody></table></div>
+<h2>What changed, file by file</h2>
+<ul>
+<li><strong>main.py</strong>: a 1,494 line class split into scene classes in the scenes folder.</li>
+<li><strong>spatial_grid.py</strong>: new spatial hash grid used by bolts, targeting, and spells.</li>
+<li><strong>combat.py</strong>: shared chase logic and the timed slow system.</li>
+<li><strong>database.py</strong>: new SQLite store with constraints, transactions, and migrations.</li>
+<li><strong>scenes/stats.py</strong>: new Stats screen with lifetime totals and a top 10 leaderboard.</li>
+<li><strong>tests</strong>: 74 tests, run with Pylint and Bandit by GitHub Actions on every push.</li>
+</ul>
+<figure><img src="assets/stats.png" alt="Run History screen showing lifetime stats and a top 10 runs table" width="1200" height="900">
+<figcaption>The new Stats screen from Enhancement Three, shown with sample runs.</figcaption></figure>
+<div class="pager"><a class="btn" href="code-review.html">&larr; Code Review</a><a class="btn primary" href="enhancement-1.html">Enhancement 1 &rarr;</a></div>
+</main>
+<footer>Jason Tutterow &middot; B.S. Computer Science, Software Engineering, SNHU &middot;
+<a href="https://github.com/LordSerata">github.com/LordSerata</a></footer>
+</body>
+</html>

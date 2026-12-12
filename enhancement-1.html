@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancement One: Software Design and Engineering | Jason Tutterow ePortfolio</title>
+<meta name="description" content="Enhancement One: Software Design and Engineering">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">Jason Tutterow <span>CS 499 ePortfolio</span></a>
+  <nav aria-label="Portfolio sections"><a href="index.html">Self-Assessment</a><a href="code-review.html">Code Review</a><a href="artifact.html">Wizard Siege</a><a href="enhancement-1.html" aria-current="page">Enhancement 1</a><a href="enhancement-2.html">Enhancement 2</a><a href="enhancement-3.html">Enhancement 3</a></nav>
+</div></header>
+<main id="content">
+<h1>Enhancement One: Software Design and Engineering</h1>
+<p class="lead">Narrative for Wizard Siege, enhancement 1 of 3.</p>
+<div class="links"><a class="btn" href="https://github.com/LordSerata/wizard-siege/tree/original">Original code</a>
+<a class="btn primary" href="https://github.com/LordSerata/wizard-siege/tree/enhancement-1">Enhanced code</a>
+<a class="btn" href="docs/Enhancement1_Narrative.docx">Download narrative (Word)</a></div>
+<h2>The artifact</h2>
+<p>Wizard Siege is a top-down survival game I wrote in Python with pygame-ce and put on GitHub in October 2026. You defend a tower against waves of monsters across five worlds, with bosses, a hybrid spell tree, and upgrades that save between runs. Before this enhancement it was about 5,000 lines in 14 files. It worked, but it was built like a prototype.</p>
+<h2>Why I included it and how it improved</h2>
+<p>I picked Wizard Siege because I made every decision in it, so I can explain all of it, and because it had real design problems worth fixing. The biggest was main.py. One Game class of almost 1,500 lines ran the state machine, handled input for every screen, ran the gameplay, and drew everything. I split it into scene classes for the title screen, the laboratory, and the in-run HUD and menus. Each scene owns its own input, updates, drawing, and UI state, and Game just picks the active scene and runs the gameplay. That also let me remove all 21 hasattr and getattr checks, since every attribute is now set up in a constructor.</p>
+<p>I pulled shared pieces into small modules with type hints and tests: progression math, cost curves, and enemy chase logic. I fixed the mutable default arguments in nine spell classes and a circular import, and documented every public function in the files I touched. For security, I fixed the three save file bugs from my code review. Loaded data is validated and clamped, saves are written atomically, a corrupt save is backed up instead of wiped, and the developer cheat button only exists in dev mode. I added a pytest suite and a GitHub Actions workflow that runs the tests, Pylint, and Bandit on every push.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Before</th><th scope="col">After Enhancement One</th></tr></thead><tbody><tr><td>Lines in main.py</td><td>1,494</td><td>437</td></tr><tr><td>Automated tests</td><td>0</td><td>31</td></tr><tr><td>Pylint warnings and errors</td><td>83</td><td>12</td></tr><tr><td>Functions and classes with docstrings</td><td>49 of 268</td><td>147 of 288</td></tr><tr><td>hasattr and getattr guards in main.py</td><td>21</td><td>0</td></tr><tr><td>Save bugs from the code review</td><td>3 reproduced</td><td>3 fixed, each with a test</td></tr></tbody></table></div>
+<h2>Course outcomes</h2>
+<p>This enhancement covers well-founded techniques and tools (scenes, tests, CI), the security mindset (validating loaded data, atomic writes, gating the cheat), and collaboration (docstrings, clearer structure, and a test suite that makes the code safe for a teammate to change). The README's architecture and testing sections support communication.</p>
+<h2>Incorporating feedback</h2>
+<p>My professor's review said this enhancement met expectations and asked me to keep addressing the remaining static analysis warnings as I worked on the spell system. The 12 warnings left after this enhancement all came from a hack in the spell slow effects. I replaced that hack with a proper timed slow system in Enhancement Two, which took the game code to zero Pylint warnings and also fixed a real bug where four spells slowed enemies permanently.</p>
+<h2>Reflection</h2>
+<p>The biggest thing I learned is that refactoring is mostly about not breaking things. A game is hard to test because so much of it draws to a screen, so I ran pygame headless and wrote smoke tests that click every button and press every key through the real event queue. Those tests caught two broken references during the split before I ever opened the game. I also wrote a test proving the new shared cost curve gives exactly the same prices as the old formula, so the refactor didn't change the game's balance. Untangling where state belongs taught me why a constructor should set up everything an object will ever have.</p>
+<div class="pager"><a class="btn" href="artifact.html">&larr; Wizard Siege</a><a class="btn primary" href="enhancement-2.html">Enhancement 2 &rarr;</a></div>
+</main>
+<footer>Jason Tutterow &middot; B.S. Computer Science, Software Engineering, SNHU &middot;
+<a href="https://github.com/LordSerata">github.com/LordSerata</a></footer>
+</body>
+</html>

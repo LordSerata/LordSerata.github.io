@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enhancement Two: Algorithms and Data Structures | Jason Tutterow ePortfolio</title>
+<meta name="description" content="Enhancement Two: Algorithms and Data Structures">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">Jason Tutterow <span>CS 499 ePortfolio</span></a>
+  <nav aria-label="Portfolio sections"><a href="index.html">Self-Assessment</a><a href="code-review.html">Code Review</a><a href="artifact.html">Wizard Siege</a><a href="enhancement-1.html">Enhancement 1</a><a href="enhancement-2.html" aria-current="page">Enhancement 2</a><a href="enhancement-3.html">Enhancement 3</a></nav>
+</div></header>
+<main id="content">
+<h1>Enhancement Two: Algorithms and Data Structures</h1>
+<p class="lead">Narrative for Wizard Siege, enhancement 2 of 3.</p>
+<div class="links"><a class="btn" href="https://github.com/LordSerata/wizard-siege/tree/original">Original code</a>
+<a class="btn primary" href="https://github.com/LordSerata/wizard-siege/tree/enhancement-2">Enhanced code</a>
+<a class="btn" href="docs/Enhancement2_Narrative.docx">Download narrative (Word)</a></div>
+<h2>The artifact</h2>
+<p>Wizard Siege is the top-down survival game I wrote in Python with pygame-ce and put on GitHub in October 2026. I already cleaned up its structure in Enhancement One. This time the goal was speed, because the game slowed way down once a lot of enemies were on screen.</p>
+<h2>Why I included it and how it improved</h2>
+<p>A game like this is a good algorithms showcase because the problems are real and you can measure them. Every frame, every bolt checked every enemy, and every spell looped over the whole enemy list. I built a spatial hash grid: a dictionary that maps each cell of the screen to the enemies standing in it, rebuilt once per frame in linear time. When a bolt or spell asks what's nearby, it only checks the few cells around it. I added a nearest lookup that searches outward one ring of cells at a time and stops as soon as nothing closer is possible, and a k-nearest lookup for targeting. Distance checks now use squared distances, so there are no square roots in the hot loops. The grid still works as a normal list, so I could switch code over one piece at a time without breaking anything.</p>
+<p>I profiled a full frame before changing anything, and it showed something I didn't expect. The biggest cost was particles. Every particle created a brand new Surface every time it was drawn, and an Earthquake bug hit each enemy about six times per wave, flooding the screen with particles. I fixed it with a set that tracks which enemies each wave already hit, and cached particle and glow sprites with a bounded LRU cache. I also replaced the hidden base speed hack behind the remaining warnings with a timed slow system, which fixed four spells that slowed enemies forever.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Measure (one run on my test setup)</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody><tr><td>Bolt collision, 2,000 enemies</td><td>9.39 ms</td><td>0.88 ms (10.7x faster)</td></tr><tr><td>Bolt collision, 4,000 enemies</td><td>22.14 ms</td><td>1.67 ms (13.2x faster)</td></tr><tr><td>Full frame, 2,000 enemies, every spell</td><td>87.6 ms</td><td>42.5 ms</td></tr><tr><td>Live particles, 1,000 enemies</td><td>14,362</td><td>2,197</td></tr><tr><td>Drawing 5,000 particles</td><td>7.6 ms</td><td>3.6 ms</td></tr><tr><td>Pylint warnings in game code</td><td>12</td><td>0</td></tr><tr><td>Automated tests</td><td>31</td><td>63</td></tr></tbody></table></div>
+<h2>Course outcomes and trade-offs</h2>
+<p>This enhancement covers the algorithms outcome and well-founded tools. I picked the grid on purpose, measured it, and wrote up the trade-offs. I benchmarked cell sizes from 32 to 320 pixels and found 64 to 96 was the sweet spot, then chose 96 because spell areas are large. I chose a grid over a quadtree because the enemies are all close to the same size. It also touches security: the Earthquake bug let one spell grow memory without limit, the same kind of flaw as a resource exhaustion attack, and the sprite cache has a hard size cap for the same reason. I changed one part of my plan: I meant to pool objects, but profiling showed the real cost was Surface allocations, so I cached sprites instead.</p>
+<h2>Incorporating feedback</h2>
+<p>This enhancement is where I acted on Enhancement One's feedback about the remaining static analysis warnings. They came from the spell slow effects, and fixing them the right way turned into the timed slow system, which took the game code to zero Pylint warnings.</p>
+<h2>Reflection</h2>
+<p>The biggest lesson was to measure before optimizing. If I'd only done what I planned, I would have sped up collision and missed the bigger problem completely. The hardest part was proving the grid gives exactly the same answers as checking every enemy, because a fast lookup that misses an enemy at a cell edge is just a new bug. I wrote tests that compare the grid against brute force on thousands of random positions, radii, and cell sizes. I also had to handle enemies moving after the grid is built, so queries look a few extra pixels out. One thing I planned and didn't finish is moving the spell balance numbers into data files. It's a design cleanup rather than an algorithms change, and it's the next thing I'd do.</p>
+<div class="pager"><a class="btn" href="enhancement-1.html">&larr; Enhancement 1</a><a class="btn primary" href="enhancement-3.html">Enhancement 3 &rarr;</a></div>
+</main>
+<footer>Jason Tutterow &middot; B.S. Computer Science, Software Engineering, SNHU &middot;
+<a href="https://github.com/LordSerata">github.com/LordSerata</a></footer>
+</body>
+</html>

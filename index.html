@@ -3,88 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jason | CS 499 ePortfolio</title>
-<style>
-  :root { --bg:#0f0d17; --panel:#1a1726; --edge:#2e2944; --text:#ebe9f5; --dim:#a19dbb; --accent:#9b7bff; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; }
-  header { padding:56px 24px 32px; text-align:center; border-bottom:1px solid var(--edge); }
-  header h1 { margin:0 0 6px; font-size:2.2rem; }
-  header p { margin:0; color:var(--dim); }
-  nav { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--edge); text-align:center; padding:12px; z-index:1; }
-  nav a { color:var(--text); text-decoration:none; margin:0 12px; font-weight:600; }
-  nav a:hover { color:var(--accent); }
-  main { max-width:880px; margin:0 auto; padding:24px; }
-  section { margin:40px 0; }
-  h2 { border-left:4px solid var(--accent); padding-left:12px; }
-  .card { background:var(--panel); border:1px solid var(--edge); border-radius:10px; padding:20px 24px; margin:16px 0; }
-  .card h3 { margin-top:0; }
-  .links a { display:inline-block; margin:6px 10px 0 0; padding:8px 14px; border-radius:6px; background:var(--edge); color:var(--text); text-decoration:none; }
-  .links a:hover { background:var(--accent); color:#fff; }
-  .soon { color:var(--dim); font-style:italic; }
-  footer { text-align:center; color:var(--dim); padding:32px; border-top:1px solid var(--edge); }
-</style>
+<title>Professional Self-Assessment | Jason Tutterow ePortfolio</title>
+<meta name="description" content="Professional self-assessment and ePortfolio of Jason Tutterow, CS 499 capstone.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Jason</h1>
-  <p>Computer Science, Software Engineering concentration, SNHU, December 2026</p>
-</header>
-<nav>
-  <a href="#about">About</a>
-  <a href="#self-assessment">Self-Assessment</a>
-  <a href="#code-review">Code Review</a>
-  <a href="#artifact">Artifact</a>
-</nav>
-<main>
-  <section id="about">
-    <h2>About Me</h2>
-    <p>I spent about eight years as a line cook before moving into software, and that taught me to work fast under pressure, keep things organized, and fix equipment when it breaks mid-shift. In the program I've worked in Python, Java, C++, JavaScript, and SQL, with coursework in secure coding, testing and automation, embedded systems, and full stack development. This portfolio shows how I take working code and make it clean, tested, secure, and fast.</p>
-  </section>
-
-  <section id="self-assessment">
-    <h2>Professional Self-Assessment</h2>
-    <div class="card"><p class="soon">Coming in Module Seven.</p></div>
-  </section>
-
-  <section id="code-review">
-    <h2>Code Review</h2>
-    <div class="card">
-      <p>A walkthrough of the original Wizard Siege code: what it does, what needs work, and the planned enhancements in all three categories.</p>
-      <div class="links"><a href="#">Watch the code review (YouTube link coming)</a></div>
-    </div>
-  </section>
-
-  <section id="artifact">
-    <h2>Artifact: Wizard Siege</h2>
-    <p>A top-down survival game in Python and pygame-ce with five worlds, twelve enemy types, boss fights, a hybrid spell tree, and saved progression.</p>
-    <div class="links">
-      <a href="https://github.com/LordSerata/wizard-siege/tree/original">Original code</a>
-      <a href="https://github.com/LordSerata/wizard-siege">Enhanced code</a>
-    </div>
-
-    <div class="card">
-      <h3>Enhancement One: Software Design and Engineering</h3>
-      <p>Split a 1,494 line game class into scene classes, hardened the save system against corrupt and tampered files, and added 31 automated tests with a CI pipeline running Pylint and Bandit.</p>
-      <div class="links">
-        <a href="https://github.com/LordSerata/wizard-siege/tree/enhancement-1">Enhanced code</a>
-        <a href="#" class="soon">Narrative (coming)</a>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>Enhancement Two: Algorithms and Data Structures</h3>
-      <p class="soon">Spatial hash grid for collisions, with before and after benchmarks. Coming in Module Four.</p>
-    </div>
-
-    <div class="card">
-      <h3>Enhancement Three: Databases</h3>
-      <p class="soon">Moving saves from JSON to SQLite with transactions and run history. Coming in Module Five.</p>
-    </div>
-  </section>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">Jason Tutterow <span>CS 499 ePortfolio</span></a>
+  <nav aria-label="Portfolio sections"><a href="index.html" aria-current="page">Self-Assessment</a><a href="code-review.html">Code Review</a><a href="artifact.html">Wizard Siege</a><a href="enhancement-1.html">Enhancement 1</a><a href="enhancement-2.html">Enhancement 2</a><a href="enhancement-3.html">Enhancement 3</a></nav>
+</div></header>
+<main id="content">
+<section class="hero">
+<h1>Jason Tutterow</h1>
+<p class="sub">Software engineer. B.S. Computer Science, Software Engineering concentration, Southern New Hampshire University, December 2026.</p>
+</section>
+<h2 style="margin-top:28px">Professional self-assessment</h2>
+<p>I spent about eight years as a line cook before I started this degree. A kitchen taught me how to work under pressure, keep a station organized, take a ticket from someone else and get it right, and fix equipment when it breaks in the middle of a rush. The Computer Science program at SNHU gave me the technical side of that same mindset. This portfolio is where the two meet. It shows one real project, Wizard Siege, taken from a working prototype to code that is structured, tested, fast, and secure, and it backs that up with numbers instead of claims.</p>
+<h2>How the program shaped my goals</h2>
+<p>I came into the program wanting to get out of kitchens and into software engineering, and that goal hasn't changed. What changed is what I think the job is. Early on I thought it was mostly writing code that runs. Secure Coding, Software Testing and Quality Assurance, and this capstone showed me that most of the real work is making code that other people can read, test, trust, and change safely. That's the kind of engineer I want to be, and it's what I built this portfolio to show. I'm aiming for an entry-level software engineering role, and I'm staying broad on purpose so I can let my first job show me where to specialize.</p>
+<h2>Collaborating in a team environment</h2>
+<p>Kitchens run on teamwork. Every plate passes through several people, and nothing works unless each station communicates clearly and trusts the next one. I brought that into software through the tools teams actually use. My capstone project lives on GitHub with a branch for each enhancement, a tagged original version, and a GitHub Actions pipeline that runs 74 automated tests plus Pylint and Bandit on every push. That pipeline is really a teammate's safety net: anyone could change the code and know right away if they broke something. I also started the capstone with a formal code review using the course checklist, and I wrote docstrings and comments so the code explains itself to the next person who opens it.</p>
+<h2>Communicating with stakeholders</h2>
+<p>A big part of this program was explaining technical work to people who weren't inside my head. For each enhancement I wrote a narrative for a non-technical reader, and I treated my professor's feedback like feedback from a project lead. When my first enhancement plan was missing a self-introduction, an ePortfolio screenshot, and pseudocode, I added all three. When Enhancement One's review asked me to keep cleaning up the static analysis warnings in the spell system, I took that into Enhancement Two and brought them to zero. I also learned to put numbers in front of people instead of adjectives, like showing a benchmark table instead of saying something is faster. Outside the capstone, my Secure Coding final was a presentation built around the security policy of a fictional bank, Green Pace, which meant explaining technical risks in terms of what the business needed.</p>
+<h2>Data structures and algorithms</h2>
+<p>The algorithms work I'm proudest of is the spatial hash grid in Wizard Siege. Before it, every bolt and every spell checked every enemy on screen every frame. The grid buckets enemies by screen cell, so each lookup only checks nearby cells, and it made collision 8 to 14 times faster with exactly the same results. I proved that with tests that compare the grid against a brute force check on thousands of random cases. The bigger lesson was to measure before optimizing. Profiling showed a spell bug flooding the game with over 14,000 particles, and fixing it plus caching sprites cut a full frame at 2,000 enemies from 87.6 ms to 42.5 ms. Earlier in the program I built a three-state machine for a Raspberry Pi thermostat in Emerging Systems, which is where I first saw how much a clean state design simplifies logic.</p>
+<h2>Software engineering and databases</h2>
+<p>On the engineering side, I took a 1,494 line class that ran everything in the game and split it into scene classes so each screen owns its own input, updates, and drawing. The main file is now about 450 lines, tests went from zero to 74, and Pylint warnings went from 83 to zero. On the database side, I moved the game's saves from a JSON file into SQLite with seven tables, CHECK constraints, transactions, versioned migrations, and a one-time import so players don't lose progress. That data now powers a stats screen and a top 10 leaderboard built with aggregate queries. Outside this artifact, I built Travlr Getaways in Full Stack Development using the MEAN stack (MongoDB, Express, Angular, and Node), which gave me a NoSQL point of comparison when I chose SQLite for Wizard Siege.</p>
+<h2>Security</h2>
+<p>Secure Coding changed how I read code. I learned to run static analysis with Cppcheck, write unit tests with Google Test, and spot problems like numeric overflow and SQL injection before they ship. I used that mindset all through the capstone. My code review found three real bugs in the save system: a shared default that leaked data between saves, a corrupt file that silently wiped progress, and tampered values that loaded without any checks. All three are fixed and tested. The final database uses parameterized queries only, enforces legal values at the schema level, rolls back failed saves completely, and backs up damaged files instead of overwriting them. I also gated a developer cheat button so it can never ship to players, and capped a cache so it can't grow without limit.</p>
+<h2>How the portfolio fits together</h2>
+<p>Everything here is built on one artifact, Wizard Siege, a top-down survival game I wrote in Python with pygame-ce. Using one project on purpose lets you see the same code improve through three different lenses:</p>
+<ul><li>Code review: a written review of the original code, what it did, what was wrong with it, and the plan for each category, including pseudocode.</li><li>Enhancement One, software design and engineering: scene classes, a hardened save system, automated tests, and continuous integration.</li><li>Enhancement Two, algorithms and data structures: a spatial hash grid, sprite caching, and a timed effect system, all backed by benchmarks.</li><li>Enhancement Three, databases: a SQLite store with constraints, transactions, migrations, run history, and a stats screen.</li></ul>
+<p>Each enhancement page links to the original code, the enhanced code, and a narrative about what I learned. Together they show the whole job, from reading someone's code critically, to restructuring it, making it fast, and storing its data safely.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Final</th></tr></thead><tbody><tr><td>Lines in main.py</td><td>1,494</td><td>About 450</td></tr><tr><td>Automated tests</td><td>0</td><td>74</td></tr><tr><td>Pylint warnings and errors</td><td>83</td><td>0</td></tr><tr><td>Bolt collision, 2,000 enemies</td><td>9.39 ms</td><td>0.88 ms</td></tr><tr><td>Full frame, 2,000 enemies, all spells</td><td>87.6 ms</td><td>42.5 ms</td></tr><tr><td>Save storage</td><td>One JSON file</td><td>SQLite, 7 tables</td></tr></tbody></table></div>
+<h2>Explore the portfolio</h2>
+<div class="cards">
+  <a class="card" href="code-review.html"><div class="k">Start here</div><h3>Code review</h3><p>What the original code did, what was wrong with it, and the plan.</p></a>
+  <a class="card" href="enhancement-1.html"><div class="k">Enhancement 1</div><h3>Software design and engineering</h3><p>Scene classes, a hardened save system, 74 tests, and CI.</p></a>
+  <a class="card" href="enhancement-2.html"><div class="k">Enhancement 2</div><h3>Algorithms and data structures</h3><p>A spatial hash grid, 8 to 14x faster collision.</p></a>
+  <a class="card" href="enhancement-3.html"><div class="k">Enhancement 3</div><h3>Databases</h3><p>SQLite with constraints, transactions, migrations, and run history.</p></a>
+</div>
+<div class="links"><a class="btn" href="docs/Professional_Self_Assessment.docx">Download self-assessment (Word)</a>
+<a class="btn" href="https://github.com/LordSerata/wizard-siege">Code on GitHub</a></div>
+<p class="note">AI use acknowledgment: I used Claude (Anthropic, 2026) to help analyze my code, carry out parts of the enhancements, write tests, and draft and organize this writing. I reviewed, ran, and tested every change, and the design decisions are my own.</p>
+<div class="pager"><span></span><a class="btn primary" href="code-review.html">Code Review &rarr;</a></div>
 </main>
-<footer>
-  <a href="https://github.com/LordSerata" style="color:var(--dim)">github.com/LordSerata</a>
-</footer>
+<footer>Jason Tutterow &middot; B.S. Computer Science, Software Engineering, SNHU &middot;
+<a href="https://github.com/LordSerata">github.com/LordSerata</a></footer>
 </body>
 </html>

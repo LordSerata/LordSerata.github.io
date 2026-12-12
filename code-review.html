@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Review | Jason Tutterow ePortfolio</title>
+<meta name="description" content="Written code review of the original Wizard Siege code.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar">
+  <a class="brand" href="index.html">Jason Tutterow <span>CS 499 ePortfolio</span></a>
+  <nav aria-label="Portfolio sections"><a href="index.html">Self-Assessment</a><a href="code-review.html" aria-current="page">Code Review</a><a href="artifact.html">Wizard Siege</a><a href="enhancement-1.html">Enhancement 1</a><a href="enhancement-2.html">Enhancement 2</a><a href="enhancement-3.html">Enhancement 3</a></nav>
+</div></header>
+<main id="content">
+<h1>Code review</h1>
+<p class="lead">A written review of the original Wizard Siege code, before any enhancements.</p>
+<div class="links"><a class="btn primary" href="https://github.com/LordSerata/wizard-siege/tree/original">Original code on GitHub</a>
+<a class="btn" href="docs/Code_Review.docx">Download (Word)</a></div>
+<p>This is a written review of Wizard Siege before any enhancements, based on the CS 499 code review checklist (structure, documentation, variables, arithmetic, loops and branches, and defensive programming), Pylint and Bandit output, and running the code to confirm each finding. The original code is preserved at the "original" tag on GitHub.</p>
+<h2>What the game does</h2>
+<p>Wizard Siege is a top-down survival game in Python and pygame-ce. A stationary wizard auto-attacks waves of monsters across five worlds with twelve enemy types and a boss every ten levels. Players spend mana on shop upgrades during a run, and spend soul shards between runs on permanent upgrades, spells, and a hybrid spell tree. The original was about 5,000 lines in 14 files, with main.py at 1,494 lines and spells.py at 1,095. Enemies were already defined as data in settings.py, and each spell was its own class managed by a SpellEngine, which were good design choices to build on.</p>
+<h2>Software design and engineering</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Finding</th><th scope="col">Checklist area</th></tr></thead><tbody><tr><td>One Game class held the state machine, input, updates, and all UI drawing in a 1,494 line file. One drawing function alone was 187 lines.</td><td>Structure</td></tr><tr><td>21 hasattr and getattr checks guarded attributes never set in the constructor.</td><td>Variables, structure</td></tr><tr><td>Only 49 of 268 functions and classes had docstrings, and there were no tests.</td><td>Documentation</td></tr><tr><td>Nine spell constructors used the mutable default mods={}.</td><td>Defensive programming</td></tr><tr><td>Balance numbers were buried in spell constructors and repeated in upgrade descriptions, so they could drift apart.</td><td>Magic numbers</td></tr><tr><td>Enemy and boss chase code was duplicated, and three near-identical cost curve helpers existed.</td><td>Repeated code</td></tr><tr><td>run_data and hybrid_tree imported each other inside functions to dodge a circular import.</td><td>Structure</td></tr><tr><td>A developer button granting 999,999 shards shipped in the real game.</td><td>Leftover test code</td></tr></tbody></table></div>
+<p>Plan: split Game into scene classes, separate logic from drawing so it can be tested, fix the defensive programming issues, gate the dev button, and add pytest tests with Pylint and Bandit in GitHub Actions.</p>
+<h2>Algorithms and data structures</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Finding</th><th scope="col">Checklist area</th></tr></thead><tbody><tr><td>Every bolt checked every enemy every frame, so the work grew with bolts times enemies.</td><td>Efficiency, loops</td></tr><tr><td>Spells ran 17 separate scans of the full enemy list, plus nearest-enemy lookups over the whole list.</td><td>Loops, efficiency</td></tr><tr><td>Every distance check took a square root. Squared distance was never used.</td><td>Arithmetic</td></tr><tr><td>Targeting calculated each distance twice, then sorted everything in range to keep a few.</td><td>Loops</td></tr><tr><td>The spawner divided by difficulty with no zero check.</td><td>Divisors tested for zero</td></tr></tbody></table></div>
+<p>Baseline: bolt collision alone took about 0.6 ms with 100 enemies and 10.5 ms with 2,000, against a 16.7 ms budget per frame at 60 FPS. Plan: a spatial hash grid, squared distances, less per-frame allocation, and a before and after benchmark.</p>
+<h2>Databases</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Finding</th><th scope="col">Checklist area</th></tr></thead><tbody><tr><td>The fallback save was a shallow copy, so a purchase on a first run changed the module default and leaked into later saves. Confirmed by running it.</td><td>Variables, defensive programming</td></tr><tr><td>A corrupt save loaded silently as a blank save, and the next purchase overwrote it. Confirmed by running it.</td><td>Error traps</td></tr><tr><td>Loaded data was never validated. A save with negative shards and a level 999 upgrade loaded as is. Confirmed by running it.</td><td>Imported data tested for validity</td></tr><tr><td>Saves rewrote the file in place, so a crash mid-write could corrupt it.</td><td>Files left in a correct state</td></tr><tr><td>Nested dictionaries with no run history and no versioning.</td><td>Structure</td></tr></tbody></table></div>
+<p>Plan: move progress into SQLite behind one module, with constraints, transactions, parameterized queries, a schema version with migrations, a one-time import of old saves, and a run history that powers a stats screen.</p>
+<h2>Pseudocode</h2>
+<pre><code>Game loop with scenes:
+    every frame:
+        scene = scene_for(state)          # title, laboratory, play, stats
+        for each input event: scene.handle_event(event)
+        if playing: update wizard, enemies, bolts, spells, deaths
+        scene draws its screen
+
+Spatial hash grid:
+    build: for each enemy, add it to cell (floor(x / size), floor(y / size))
+    near(point, radius):
+        for each cell overlapping the circle:
+            for each enemy in the cell:
+                if squared distance &lt;= (radius + enemy.radius) squared: yield it
+
+Saving to SQLite:
+    begin transaction
+        update player row (shards, levels, worlds)   # parameterized
+        upsert upgrade levels, owned spells, spell mods
+    commit, or roll back everything if any CHECK constraint fails</code></pre>
+<div class="pager"><a class="btn" href="index.html">&larr; Self-Assessment</a><a class="btn primary" href="artifact.html">Wizard Siege &rarr;</a></div>
+</main>
+<footer>Jason Tutterow &middot; B.S. Computer Science, Software Engineering, SNHU &middot;
+<a href="https://github.com/LordSerata">github.com/LordSerata</a></footer>
+</body>
+</html>
